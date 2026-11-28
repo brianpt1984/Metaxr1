@@ -206,6 +206,9 @@
 <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+    
+    try {
+    console.log('Three.js imported successfully');
 
     const TOOLS = [
         { id: 'chat', name: 'LLM Chat', icon: '01', color: 0x3b82f6, desc: 'Conversational AI' },
@@ -229,20 +232,25 @@
     // ============ THREE.JS SETUP ============
     const container = document.getElementById('canvas-container');
     
+    console.log('Initializing Three.js...');
+    
     // Check WebGL support
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    const testCanvas = document.createElement('canvas');
+    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
     if (!gl) {
         document.getElementById('loading-screen').innerHTML = '<div style="color:#fff;text-align:center;padding:20px;">WebGL not supported.<br>Please use a modern browser.</div>';
         throw new Error('WebGL not supported');
     }
+    console.log('WebGL supported');
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0a0a15);
     scene.fog = new THREE.FogExp2(0x0a0a15, 0.035);
+    console.log('Scene created');
 
     const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 100);
     camera.position.set(0, 2, 5.5);
+    console.log('Camera created');
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -252,6 +260,12 @@
     renderer.toneMappingExposure = 1.5;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
+    console.log('Renderer created and appended to container');
+    
+    // Make canvas style explicit
+    renderer.domElement.style.display = 'block';
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
 
     // Orbit controls
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -265,6 +279,7 @@
     controls.update();
 
     // ============ LIGHTING ============
+    console.log('Adding lights...');
     scene.add(new THREE.AmbientLight(0xffffff, 0.6));
     const mainLight = new THREE.PointLight(0x8b5cf6, 5, 20);
     mainLight.position.set(0, 5, 0);
@@ -278,6 +293,16 @@
     const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
     dirLight.position.set(2, 8, 4);
     scene.add(dirLight);
+    console.log('Lights added');
+    
+    // TEST OBJECT - Simple box to verify rendering
+    const testBox = new THREE.Mesh(
+        new THREE.BoxGeometry(1, 1, 1),
+        new THREE.MeshBasicMaterial({ color: 0xff0000 })
+    );
+    testBox.position.set(0, 1, 0);
+    scene.add(testBox);
+    console.log('Test box added');
 
     // ============ ENVIRONMENT ============
     const grid = new THREE.GridHelper(30, 30, 0x2a2a4e, 0x1a1a30);
@@ -867,9 +892,20 @@
     const vrRaycaster = new THREE.Raycaster();
     const tempMat = new THREE.Matrix4();
 
+    console.log('Starting animation loop...');
+    let frameCount = 0;
+    
     renderer.setAnimationLoop(() => {
+        frameCount++;
+        if (frameCount === 1) console.log('First frame rendered');
+        if (frameCount % 60 === 0) console.log('Frame:', frameCount);
+        
         const delta = clock.getDelta();
         const elapsed = clock.getElapsedTime();
+        
+        // Rotate test box
+        testBox.rotation.y = elapsed;
+        testBox.rotation.x = elapsed * 0.5;
 
         // Desktop hover
         if (!isInVR && activeToolId === null) {
@@ -983,6 +1019,12 @@
     });
 
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePanel(); hideVRPanel(); } });
+    
+    } catch (error) {
+        console.error('Script error:', error);
+        document.getElementById('loading-screen').innerHTML = `<div style="color:#ff4444;text-align:center;padding:20px;max-width:600px;">Error: ${error.message}<br><br><pre style="text-align:left;font-size:12px;overflow:auto;">${error.stack}</pre></div>`;
+        document.getElementById('loading-screen').classList.remove('hidden');
+    }
 </script>
 </body>
 </html>
