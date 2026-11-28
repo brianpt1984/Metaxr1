@@ -32,144 +32,106 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
     body { background: #000; color: #e5e5e5; overflow: hidden; height: 100vh; width: 100vw; }
-    
     #canvas-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
-    
-    /* CUSTOM CURSOR */
     #custom-cursor {
         position: fixed; width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.7);
         border-radius: 50%; pointer-events: none; z-index: 9999;
-        transform: translate(-50%, -50%); transition: width 0.15s, height 0.15s, border-color 0.15s, background 0.15s;
+        transform: translate(-50%, -50%); transition: width 0.15s, height 0.15s, border-color 0.15s;
     }
-    #custom-cursor.hovering {
-        width: 40px; height: 40px; border-color: #8b5cf6;
-        background: rgba(139, 92, 246, 0.15);
-    }
+    #custom-cursor.hovering { width: 40px; height: 40px; border-color: #8b5cf6; background: rgba(139,92,246,0.15); }
     #custom-cursor::after {
         content: ''; position: absolute; top: 50%; left: 50%; width: 4px; height: 4px;
         background: #fff; transform: translate(-50%, -50%); border-radius: 50%;
     }
-
-    /* VR ENTER BUTTON */
     #vr-button {
         position: absolute; bottom: 30px; right: 30px; z-index: 10;
-        background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4);
+        background: rgba(139,92,246,0.2); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.4);
         padding: 14px 28px; border-radius: 8px; font-weight: 600;
         font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;
         cursor: pointer; transition: all 0.2s; backdrop-filter: blur(10px);
     }
-    #vr-button:hover { background: rgba(139, 92, 246, 0.3); border-color: rgba(139, 92, 246, 0.6); }
+    #vr-button:hover { background: rgba(139,92,246,0.3); }
     #vr-button:disabled { opacity: 0.3; cursor: not-allowed; }
     #vr-button.hidden { display: none; }
-
-    /* ERROR LOG */
     #error-log {
         position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
-        background: rgba(239, 68, 68, 0.9); color: #fff; padding: 12px 24px;
-        border-radius: 8px; font-size: 0.9rem; z-index: 20; display: none;
-        max-width: 90%; text-align: center;
+        background: rgba(239,68,68,0.9); color: #fff; padding: 12px 24px;
+        border-radius: 8px; font-size: 0.9rem; z-index: 20; display: none; max-width: 90%; text-align: center;
     }
-
-    /* HUD - TOP BAR */
     #hud {
         position: absolute; top: 0; left: 0; width: 100%; z-index: 10;
         padding: 20px 30px; display: flex; justify-content: space-between; align-items: center;
         pointer-events: none;
     }
-    #hud > * { pointer-events: auto; }
-    .hud-title {
-        font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
-        letter-spacing: 0.15em; color: rgba(255,255,255,0.5);
-    }
+    .hud-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,0.5); }
     .hud-title span { color: #8b5cf6; }
     .hud-hint {
         font-size: 0.75rem; color: rgba(255,255,255,0.35);
         background: rgba(255,255,255,0.05); padding: 8px 16px; border-radius: 20px;
         border: 1px solid rgba(255,255,255,0.08);
     }
-
-    /* TOOLTIP */
     #tooltip {
         position: fixed; z-index: 100; pointer-events: none;
         background: rgba(10,10,10,0.95); backdrop-filter: blur(10px);
         border: 1px solid rgba(255,255,255,0.15); border-radius: 8px;
         padding: 12px 18px; display: none; max-width: 250px;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.5);
     }
     #tooltip.active { display: block; }
     #tooltip .tt-name { font-weight: 600; font-size: 0.95rem; color: #fff; margin-bottom: 4px; }
     #tooltip .tt-desc { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
 
-    /* PANEL OVERLAY - DOM Overlay Root for WebXR */
+    /* Desktop panel */
     #panel-overlay {
         display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
         z-index: 50; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
         align-items: center; justify-content: center;
-        pointer-events: auto;
     }
     #panel-overlay.active { display: flex; }
-
     .vr-panel {
         width: 90%; max-width: 700px; max-height: 85vh;
-        background: rgba(12, 12, 12, 0.98); backdrop-filter: blur(20px);
-        border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+        background: rgba(12,12,12,0.98); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
         padding: 36px; overflow-y: auto;
-        box-shadow: 0 0 80px rgba(139, 92, 246, 0.1), 0 20px 60px rgba(0,0,0,0.5);
-        animation: panelIn 0.3s ease-out;
     }
-    @keyframes panelIn {
-        from { opacity: 0; transform: scale(0.95) translateY(10px); }
-        to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    
     .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 20px; }
-    .panel-title { font-size: 1.5rem; font-weight: 600; color: #fff; letter-spacing: -0.02em; }
-    .panel-title .icon-num { color: #8b5cf6; margin-right: 8px; font-weight: 400; }
-    .close-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #888; width: 40px; height: 40px; border-radius: 8px; font-size: 1.4rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+    .panel-title { font-size: 1.5rem; font-weight: 600; color: #fff; }
+    .panel-title .icon-num { color: #8b5cf6; margin-right: 8px; }
+    .close-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #888; width: 40px; height: 40px; border-radius: 8px; font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .close-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
-    
-    .input-field { width: 100%; padding: 16px 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem; outline: none; margin-bottom: 24px; transition: border-color 0.2s; }
+    .input-field { width: 100%; padding: 16px 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: #fff; font-size: 1rem; outline: none; margin-bottom: 24px; }
     .input-field:focus { border-color: #8b5cf6; }
     .input-field::placeholder { color: rgba(255,255,255,0.25); }
-    
-    .section-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px; display: block; font-weight: 500; }
-    
-    .duration-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 28px; }
-    .dur-btn { padding: 14px 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; color: rgba(255,255,255,0.5); font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: center; font-size: 0.9rem; }
-    .dur-btn:hover { border-color: rgba(255,255,255,0.2); color: #fff; background: rgba(255,255,255,0.06); }
+    .section-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px; display: block; }
+    .duration-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 28px; }
+    .dur-btn { padding: 14px 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; color: rgba(255,255,255,0.5); font-weight: 500; cursor: pointer; text-align: center; font-size: 0.9rem; }
+    .dur-btn:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
     .dur-btn.selected { background: #fff; border-color: #fff; color: #000; }
     .dur-btn span { display: block; font-size: 0.7rem; color: rgba(255,255,255,0.3); margin-top: 4px; }
     .dur-btn.selected span { color: #666; }
-    
-    .style-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 28px; }
-    .style-btn { padding: 12px 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; color: rgba(255,255,255,0.5); font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: center; font-size: 0.85rem; }
-    .style-btn:hover { border-color: rgba(255,255,255,0.2); color: #fff; background: rgba(255,255,255,0.06); }
+    .style-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 28px; }
+    .style-btn { padding: 12px 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; color: rgba(255,255,255,0.5); font-weight: 500; cursor: pointer; text-align: center; font-size: 0.85rem; }
+    .style-btn:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
     .style-btn.selected { background: #fff; border-color: #fff; color: #000; }
-    
-    .execute-btn { width: 100%; padding: 16px; background: linear-gradient(135deg, #8b5cf6, #6d28d9); border: none; color: #fff; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: all 0.2s; margin-bottom: 20px; }
-    .execute-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3); }
-    .execute-btn:disabled { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.2); cursor: not-allowed; transform: none; box-shadow: none; }
-    
+    .execute-btn { width: 100%; padding: 16px; background: linear-gradient(135deg,#8b5cf6,#6d28d9); border: none; color: #fff; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 20px; }
+    .execute-btn:hover { box-shadow: 0 8px 24px rgba(139,92,246,0.3); }
+    .execute-btn:disabled { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.2); cursor: not-allowed; }
     .result-box { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-left: 3px solid #8b5cf6; padding: 20px; border-radius: 8px; margin-top: 20px; display: none; }
     .result-box.active { display: block; }
-    .result-text { color: rgba(255,255,255,0.6); white-space: pre-wrap; line-height: 1.6; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.85rem; margin-bottom: 16px; }
+    .result-text { color: rgba(255,255,255,0.6); white-space: pre-wrap; line-height: 1.6; font-family: monospace; font-size: 0.85rem; margin-bottom: 16px; }
     .result-actions { display: flex; gap: 8px; }
-    .action-btn { flex: 1; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); border-radius: 8px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .action-btn { flex: 1; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); border-radius: 8px; font-weight: 500; cursor: pointer; font-size: 0.8rem; text-transform: uppercase; }
     .action-btn:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
-    .action-btn.primary { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.3); }
-    .action-btn.primary:hover { background: rgba(139, 92, 246, 0.3); }
-
+    .action-btn.primary { background: rgba(139,92,246,0.2); color: #c4b5fd; border-color: rgba(139,92,246,0.3); }
     .loader { display: none; text-align: center; padding: 30px 0; }
     .loader.active { display: block; }
     .spinner { width: 36px; height: 36px; border: 2px solid rgba(255,255,255,0.05); border-top-color: #8b5cf6; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .loader-text { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 16px; }
     .progress-bar-bg { background: rgba(255,255,255,0.05); height: 3px; border-radius: 3px; overflow: hidden; }
-    .progress-bar-fill { background: linear-gradient(90deg, #8b5cf6, #c4b5fd); height: 100%; width: 0%; transition: width 0.3s; }
+    .progress-bar-fill { background: linear-gradient(90deg,#8b5cf6,#c4b5fd); height: 100%; width: 0%; transition: width 0.3s; }
 
     @media(max-width: 768px) {
-        .duration-grid { grid-template-columns: repeat(2, 1fr); }
-        .style-grid { grid-template-columns: repeat(2, 1fr); }
+        .duration-grid { grid-template-columns: repeat(2,1fr); }
+        .style-grid { grid-template-columns: repeat(2,1fr); }
         .result-actions { flex-direction: column; }
         .vr-panel { padding: 24px; }
         .hud-hint { display: none; }
@@ -178,54 +140,41 @@
 </style>
 </head>
 <body>
-
 <div id="canvas-container"></div>
 <div id="custom-cursor"></div>
 <div id="error-log"></div>
-
-<!-- HUD -->
 <div id="hud">
     <div class="hud-title">AI Studio <span>//</span> Spatial</div>
-    <div class="hud-hint">Click a module to interact • Drag to orbit</div>
+    <div class="hud-hint">Click a module • Drag to orbit • Scroll to zoom</div>
 </div>
-
-<!-- TOOLTIP -->
 <div id="tooltip">
     <div class="tt-name" id="tt-name"></div>
     <div class="tt-desc" id="tt-desc"></div>
 </div>
-
-<!-- VR BUTTON -->
 <button id="vr-button" class="hidden" disabled>Enter VR</button>
 
-<!-- PANEL OVERLAY (DOM Overlay Root) -->
+<!-- Desktop panel -->
 <div id="panel-overlay">
     <div class="vr-panel" id="tool-panel">
         <div class="panel-header">
             <h2 class="panel-title" id="panel-title"><span class="icon-num">01</span> Module</h2>
             <button class="close-btn" onclick="closePanel()">✕</button>
         </div>
-        
-        <input type="text" class="input-field" id="tool-input" placeholder="Describe what you want to generate...">
-        
+        <input type="text" class="input-field" id="tool-input" placeholder="Describe what you want...">
         <div id="style-section" style="display:none;">
             <span class="section-label">Visual Style</span>
             <div class="style-grid" id="style-grid"></div>
         </div>
-        
         <div id="duration-section" style="display:none;">
             <span class="section-label">Duration</span>
             <div class="duration-grid" id="duration-grid"></div>
         </div>
-
         <button class="execute-btn" id="execute-btn" onclick="executeGeneration()">Generate</button>
-        
         <div class="loader" id="loader">
             <div class="spinner"></div>
-            <div class="loader-text" id="loader-text">Initializing neural pipeline...</div>
+            <div class="loader-text" id="loader-text">Processing...</div>
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
         </div>
-
         <div class="result-box" id="result-box">
             <span class="section-label">Output</span>
             <div class="result-text" id="result-text"></div>
@@ -242,37 +191,35 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
-    // --- TOOL DEFINITIONS ---
     const TOOLS = [
-        { id: 'chat', name: 'LLM Chat', icon: '01', color: 0x3b82f6, desc: 'Conversational AI with context memory' },
-        { id: 'story', name: 'Narrative Engine', icon: '02', color: 0x8b5cf6, desc: 'Generate stories, scripts & narratives' },
-        { id: 'image', name: 'Image Synthesis', icon: '03', color: 0x10b981, desc: 'Create images from text descriptions' },
-        { id: 'video', name: 'Video Synthesis', icon: '04', color: 0xf59e0b, desc: 'Generate video content from prompts' },
-        { id: 'voice', name: 'Neural Voice', icon: '05', color: 0xef4444, desc: 'Text-to-speech with voice cloning' },
-        { id: 'music', name: 'Algorithmic Audio', icon: '06', color: 0x06b6d4, desc: 'Compose music & sound design' },
-        { id: 'thumbnail', name: 'Thumbnail Opt', icon: '07', color: 0xec4899, desc: 'Optimize thumbnails for engagement' },
-        { id: 'script', name: 'Automated Script', icon: '08', color: 0x6366f1, desc: 'Generate automation workflows' }
+        { id: 'chat', name: 'LLM Chat', icon: '01', color: 0x3b82f6, desc: 'Conversational AI' },
+        { id: 'story', name: 'Narrative', icon: '02', color: 0x8b5cf6, desc: 'Stories & Scripts' },
+        { id: 'image', name: 'Image Gen', icon: '03', color: 0x10b981, desc: 'Text to Image' },
+        { id: 'video', name: 'Video Gen', icon: '04', color: 0xf59e0b, desc: 'Text to Video' },
+        { id: 'voice', name: 'Voice', icon: '05', color: 0xef4444, desc: 'Text to Speech' },
+        { id: 'music', name: 'Music', icon: '06', color: 0x06b6d4, desc: 'Audio Synthesis' },
+        { id: 'thumbnail', name: 'Thumbnail', icon: '07', color: 0xec4899, desc: 'Thumbnail Design' },
+        { id: 'script', name: 'Script', icon: '08', color: 0x6366f1, desc: 'Automation' }
     ];
 
-    const STYLES = ['Realistic', 'Cinematic', '3D Animation', 'Illustration', 'Comic', 'Dark Fantasy', 'Noir', 'Anime', 'Brutalist'];
-    const DURATIONS = [5, 10, 15, 20, 25, 30, 40, 50];
-
+    const STYLES = ['Realistic','Cinematic','3D Anim','Illustration','Comic','Dark Fantasy','Noir','Anime','Brutalist'];
+    const DURATIONS = [5,10,15,20,25,30,40,50];
     let selectedStyle = 'Cinematic';
     let selectedDuration = 50;
     let activeToolId = null;
     let isProcessing = false;
     let isInVR = false;
 
-    // --- THREE.JS SETUP ---
+    // ============ THREE.JS SETUP ============
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x050508);
-    scene.fog = new THREE.FogExp2(0x050508, 0.035);
+    scene.fog = new THREE.FogExp2(0x050508, 0.04);
 
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 2.5, 7);
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 100);
+    camera.position.set(0, 2, 5.5);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.xr.enabled = true;
@@ -280,224 +227,415 @@
     renderer.toneMappingExposure = 1.2;
     container.appendChild(renderer.domElement);
 
-    // --- ORBIT CONTROLS (Desktop) ---
+    // Orbit controls
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
     controls.enablePan = false;
-    controls.minDistance = 3;
-    controls.maxDistance = 12;
+    controls.minDistance = 2;
+    controls.maxDistance = 10;
     controls.maxPolarAngle = Math.PI * 0.75;
-    controls.minPolarAngle = Math.PI * 0.15;
-    controls.target.set(0, 1, 0);
+    controls.target.set(0, 1.2, 0);
     controls.update();
 
-    // --- LIGHTING ---
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
-    scene.add(ambientLight);
-
-    const mainLight = new THREE.PointLight(0x8b5cf6, 3, 15);
+    // ============ LIGHTING ============
+    scene.add(new THREE.AmbientLight(0xffffff, 0.3));
+    const mainLight = new THREE.PointLight(0x8b5cf6, 4, 15);
     mainLight.position.set(0, 4, 0);
     scene.add(mainLight);
-
-    const fillLight = new THREE.PointLight(0x3b82f6, 1.5, 12);
-    fillLight.position.set(-4, 2, 3);
+    const fillLight = new THREE.PointLight(0x3b82f6, 2, 12);
+    fillLight.position.set(-3, 2, 3);
     scene.add(fillLight);
-
-    const rimLight = new THREE.PointLight(0xec4899, 1, 10);
-    rimLight.position.set(4, 1, -3);
+    const rimLight = new THREE.PointLight(0xec4899, 1.5, 10);
+    rimLight.position.set(3, 1, -3);
     scene.add(rimLight);
 
-    // --- ENVIRONMENT ---
-    const gridHelper = new THREE.GridHelper(30, 30, 0x1a1a2e, 0x0d0d15);
-    scene.add(gridHelper);
-
-    const floorGeo = new THREE.PlaneGeometry(30, 30);
-    const floorMat = new THREE.MeshStandardMaterial({ color: 0x080810, roughness: 0.9, metalness: 0.1 });
-    const floor = new THREE.Mesh(floorGeo, floorMat);
+    // ============ ENVIRONMENT ============
+    scene.add(new THREE.GridHelper(30, 30, 0x1a1a2e, 0x0d0d15));
+    const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(30, 30),
+        new THREE.MeshStandardMaterial({ color: 0x080810, roughness: 0.9 })
+    );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.01;
     scene.add(floor);
 
-    const consoleGeo = new THREE.CylinderGeometry(1.2, 1.4, 0.15, 6);
-    const consoleMat = new THREE.MeshStandardMaterial({ color: 0x111122, metalness: 0.9, roughness: 0.2 });
-    const centralConsole = new THREE.Mesh(consoleGeo, consoleMat);
-    centralConsole.position.set(0, 0.075, 0);
-    scene.add(centralConsole);
+    // Central platform
+    const platform = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.5, 1.7, 0.1, 32),
+        new THREE.MeshStandardMaterial({ color: 0x111122, metalness: 0.9, roughness: 0.2 })
+    );
+    platform.position.y = 0.05;
+    scene.add(platform);
 
-    const ringGeo1 = new THREE.TorusGeometry(1.8, 0.02, 16, 100);
-    const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.4 });
-    const holoRing1 = new THREE.Mesh(ringGeo1, ringMat1);
-    holoRing1.rotation.x = Math.PI / 2;
-    holoRing1.position.y = 0.25;
-    scene.add(holoRing1);
+    // Holo rings
+    const ring1 = new THREE.Mesh(
+        new THREE.TorusGeometry(2, 0.015, 16, 100),
+        new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.4 })
+    );
+    ring1.rotation.x = Math.PI / 2;
+    ring1.position.y = 0.15;
+    scene.add(ring1);
 
-    const ringGeo2 = new THREE.TorusGeometry(2.2, 0.015, 16, 100);
-    const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.2 });
-    const holoRing2 = new THREE.Mesh(ringGeo2, ringMat2);
-    holoRing2.rotation.x = Math.PI / 2;
-    holoRing2.position.y = 0.2;
-    scene.add(holoRing2);
+    const ring2 = new THREE.Mesh(
+        new THREE.TorusGeometry(2.5, 0.01, 16, 100),
+        new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.2 })
+    );
+    ring2.rotation.x = Math.PI / 2;
+    ring2.position.y = 0.12;
+    scene.add(ring2);
 
-    const particleCount = 200;
-    const particleGeo = new THREE.BufferGeometry();
-    const particlePositions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-        particlePositions[i * 3] = (Math.random() - 0.5) * 20;
-        particlePositions[i * 3 + 1] = Math.random() * 8;
-        particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+    // Particles
+    const pCount = 300;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+        pPos[i*3] = (Math.random()-0.5)*20;
+        pPos[i*3+1] = Math.random()*6;
+        pPos[i*3+2] = (Math.random()-0.5)*20;
     }
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-    const particleMat = new THREE.PointsMaterial({ color: 0x8b5cf6, size: 0.03, transparent: true, opacity: 0.5 });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x8b5cf6, size: 0.025, transparent: true, opacity: 0.4 })));
 
-    // --- TOOL NODES ---
+    // ============ TOOL NODES ============
     const toolNodes = [];
-    const nodeGroup = new THREE.Group();
-    scene.add(nodeGroup);
+    const NODE_RADIUS = 2.5;
+    const NODE_Y = 1.3;
+
+    function createTextTexture(text, color, width = 256, height = 128) {
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'rgba(0,0,0,0)';
+        ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = color || '#ffffff';
+        ctx.font = 'bold 28px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, width/2, height/2);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.needsUpdate = true;
+        return tex;
+    }
 
     TOOLS.forEach((tool, index) => {
         const angle = (index / TOOLS.length) * Math.PI * 2 - Math.PI / 2;
-        const radius = 3.8;
-        const x = Math.cos(angle) * radius;
-        const z = Math.sin(angle) * radius;
+        const x = Math.cos(angle) * NODE_RADIUS;
+        const z = Math.sin(angle) * NODE_RADIUS;
 
-        const nodeGeo = new THREE.BoxGeometry(0.7, 1.0, 0.15, 1, 1, 1);
+        // Node body - bigger
+        const nodeGeo = new THREE.BoxGeometry(0.9, 1.2, 0.12);
         const mat = new THREE.MeshStandardMaterial({
             color: 0x111118,
-            metalness: 0.7,
+            metalness: 0.6,
             roughness: 0.3,
             emissive: new THREE.Color(tool.color),
-            emissiveIntensity: 0.15
+            emissiveIntensity: 0.2
         });
-
         const mesh = new THREE.Mesh(nodeGeo, mat);
-        mesh.position.set(x, 1.4, z);
-        mesh.lookAt(0, 1.4, 0);
+        mesh.position.set(x, NODE_Y, z);
+        mesh.lookAt(0, NODE_Y, 0);
         mesh.userData = { toolId: tool.id, baseColor: tool.color, hovered: false, index };
 
+        // Edges
         const edgeGeo = new THREE.EdgesGeometry(nodeGeo);
-        const edgeMat = new THREE.LineBasicMaterial({ color: tool.color, transparent: true, opacity: 0.6 });
-        const edges = new THREE.LineSegments(edgeGeo, edgeMat);
-        mesh.add(edges);
+        const edgeMat = new THREE.LineBasicMaterial({ color: tool.color, transparent: true, opacity: 0.7 });
+        mesh.add(new THREE.LineSegments(edgeGeo, edgeMat));
 
-        const indicatorGeo = new THREE.SphereGeometry(0.04, 8, 8);
-        const indicatorMat = new THREE.MeshBasicMaterial({ color: tool.color });
-        const indicator = new THREE.Mesh(indicatorGeo, indicatorMat);
-        indicator.position.set(0, 0.55, 0);
+        // Label sprite
+        const labelTex = createTextTexture(tool.name, '#' + tool.color.toString(16).padStart(6, '0'));
+        const labelMat = new THREE.SpriteMaterial({ map: labelTex, transparent: true, depthTest: false });
+        const label = new THREE.Sprite(labelMat);
+        label.scale.set(0.8, 0.4, 1);
+        label.position.set(0, -0.85, 0);
+        mesh.add(label);
+
+        // Icon number
+        const numTex = createTextTexture(tool.icon, '#ffffff', 128, 128);
+        const numMat = new THREE.SpriteMaterial({ map: numTex, transparent: true, depthTest: false });
+        const numSprite = new THREE.Sprite(numMat);
+        numSprite.scale.set(0.35, 0.35, 1);
+        numSprite.position.set(0, 0.15, 0.07);
+        mesh.add(numSprite);
+
+        // Top indicator
+        const indicator = new THREE.Mesh(
+            new THREE.SphereGeometry(0.04, 8, 8),
+            new THREE.MeshBasicMaterial({ color: tool.color })
+        );
+        indicator.position.set(0, 0.65, 0);
         mesh.add(indicator);
 
+        // Connection line
         const lineGeo = new THREE.BufferGeometry().setFromPoints([
-            new THREE.Vector3(x, 0.2, z),
-            new THREE.Vector3(0, 0.2, 0)
+            new THREE.Vector3(x, 0.1, z),
+            new THREE.Vector3(0, 0.1, 0)
         ]);
-        const lineMat = new THREE.LineBasicMaterial({ color: tool.color, transparent: true, opacity: 0.08 });
-        const line = new THREE.Line(lineGeo, lineMat);
-        scene.add(line);
+        scene.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: tool.color, transparent: true, opacity: 0.06 })));
 
-        nodeGroup.add(mesh);
+        scene.add(mesh);
         toolNodes.push(mesh);
         mesh.userData.floatOffset = Math.random() * Math.PI * 2;
-        mesh.userData.baseY = 1.4;
-        mesh.userData.originalScale = 1;
+        mesh.userData.baseY = NODE_Y;
     });
 
-    // --- VR CONTROLLERS ---
-    const controller1 = renderer.xr.getController(0);
-    const controller2 = renderer.xr.getController(1);
-    scene.add(controller1);
-    scene.add(controller2);
+    // ============ VR 3D PANEL ============
+    let vrPanel = null;
+    let vrPanelGroup = null;
+    let vrPanelButtons = [];
+    let vrInputText = '';
+    let vrPanelVisible = false;
 
-    // Controller grip models
-    const controllerGrip1 = renderer.xr.getControllerGrip(0);
-    const controllerGrip2 = renderer.xr.getControllerGrip(1);
-    scene.add(controllerGrip1);
-    scene.add(controllerGrip2);
+    function createVRPanel() {
+        vrPanelGroup = new THREE.Group();
+        vrPanelGroup.visible = false;
+        scene.add(vrPanelGroup);
 
-    // Add visual rays to both controllers
-    function createControllerRay() {
-        const geometry = new THREE.BufferGeometry().setFromPoints([
-            new THREE.Vector3(0, 0, 0),
-            new THREE.Vector3(0, 0, -5)
-        ]);
-        const material = new THREE.LineBasicMaterial({ 
-            color: 0x8b5cf6, 
+        // Background panel
+        const panelGeo = new THREE.PlaneGeometry(1.6, 1.2);
+        const panelMat = new THREE.MeshBasicMaterial({ 
+            color: 0x0a0a0a, 
             transparent: true, 
-            opacity: 0.6,
-            linewidth: 2
+            opacity: 0.92,
+            side: THREE.DoubleSide 
         });
-        const line = new THREE.Line(geometry, material);
-        line.name = 'controller-ray';
-        line.scale.z = 5;
-        return line;
+        vrPanel = new THREE.Mesh(panelGeo, panelMat);
+        vrPanelGroup.add(vrPanel);
+
+        // Border
+        const borderGeo = new THREE.EdgesGeometry(panelGeo);
+        const borderMat = new THREE.LineBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.5 });
+        vrPanel.add(new THREE.LineSegments(borderGeo, borderMat));
+
+        // Title
+        const titleTex = createTextTexture('MODULE', '#ffffff', 512, 64);
+        const titleSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: titleTex, transparent: true }));
+        titleSprite.scale.set(1.2, 0.15, 1);
+        titleSprite.position.set(0, 0.45, 0.01);
+        titleSprite.name = 'vr-title';
+        vrPanelGroup.add(titleSprite);
+
+        // Input display
+        const inputTex = createTextTexture('Point & trigger to type', '#888888', 512, 64);
+        const inputSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: inputTex, transparent: true }));
+        inputSprite.scale.set(1.2, 0.12, 1);
+        inputSprite.position.set(0, 0.25, 0.01);
+        inputSprite.name = 'vr-input';
+        vrPanelGroup.add(inputSprite);
+
+        // Generate button
+        const btnGeo = new THREE.PlaneGeometry(0.6, 0.15);
+        const btnMat = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, side: THREE.DoubleSide });
+        const genBtn = new THREE.Mesh(btnGeo, btnMat);
+        genBtn.position.set(0, -0.1, 0.01);
+        genBtn.userData = { type: 'vr-button', action: 'generate' };
+        vrPanelGroup.add(genBtn);
+        vrPanelButtons.push(genBtn);
+
+        const genLabel = new THREE.Sprite(new THREE.SpriteMaterial({ map: createTextTexture('GENERATE', '#ffffff', 256, 64), transparent: true }));
+        genLabel.scale.set(0.5, 0.1, 1);
+        genLabel.position.set(0, -0.1, 0.02);
+        vrPanelGroup.add(genLabel);
+
+        // Close button
+        const closeBtn = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.3, 0.12),
+            new THREE.MeshBasicMaterial({ color: 0x333333, side: THREE.DoubleSide })
+        );
+        closeBtn.position.set(0, -0.35, 0.01);
+        closeBtn.userData = { type: 'vr-button', action: 'close' };
+        vrPanelGroup.add(closeBtn);
+        vrPanelButtons.push(closeBtn);
+
+        const closeLabel = new THREE.Sprite(new THREE.SpriteMaterial({ map: createTextTexture('CLOSE', '#aaaaaa', 256, 64), transparent: true }));
+        closeLabel.scale.set(0.25, 0.08, 1);
+        closeLabel.position.set(0, -0.35, 0.02);
+        vrPanelGroup.add(closeLabel);
+
+        // Status text
+        const statusTex = createTextTexture('', '#10b981', 512, 64);
+        const statusSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: statusTex, transparent: true }));
+        statusSprite.scale.set(1.2, 0.1, 1);
+        statusSprite.position.set(0, -0.5, 0.01);
+        statusSprite.name = 'vr-status';
+        vrPanelGroup.add(statusSprite);
     }
 
-    function createControllerDot() {
-        const geometry = new THREE.SphereGeometry(0.01, 8, 8);
-        const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const dot = new THREE.Mesh(geometry, material);
-        dot.name = 'controller-dot';
-        return dot;
+    function showVRPanel(toolId) {
+        if (!vrPanelGroup) createVRPanel();
+        const tool = TOOLS.find(t => t.id === toolId);
+        
+        // Update title
+        const titleSprite = vrPanelGroup.getObjectByName('vr-title');
+        if (titleSprite) {
+            titleSprite.material.map = createTextTexture(`${tool.icon} // ${tool.name}`, '#ffffff', 512, 64);
+            titleSprite.material.map.needsUpdate = true;
+        }
+
+        // Position panel in front of user
+        const cam = renderer.xr.getCamera();
+        const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion);
+        const panelPos = cam.position.clone().add(dir.multiplyScalar(2));
+        panelPos.y = cam.position.y;
+        vrPanelGroup.position.copy(panelPos);
+        vrPanelGroup.lookAt(cam.position);
+        
+        vrPanelGroup.visible = true;
+        vrPanelVisible = true;
+        vrInputText = '';
+        isProcessing = false;
     }
 
-    // Add rays and dots to both controllers
-    const ray1 = createControllerRay();
-    const dot1 = createControllerDot();
-    controller1.add(ray1);
-    controller1.add(dot1);
+    function hideVRPanel() {
+        if (vrPanelGroup) vrPanelGroup.visible = false;
+        vrPanelVisible = false;
+        activeToolId = null;
+    }
 
-    const ray2 = createControllerRay();
-    const dot2 = createControllerDot();
-    controller2.add(ray2);
-    controller2.add(dot2);
+    function updateVRStatus(text, color) {
+        if (!vrPanelGroup) return;
+        const statusSprite = vrPanelGroup.getObjectByName('vr-status');
+        if (statusSprite) {
+            statusSprite.material.map = createTextTexture(text, color || '#10b981', 512, 64);
+            statusSprite.material.map.needsUpdate = true;
+        }
+    }
 
-    // Controller events
-    controller1.addEventListener('selectstart', onControllerSelect);
-    controller2.addEventListener('selectstart', onControllerSelect);
-    controller1.addEventListener('selectend', onControllerSelectEnd);
-    controller2.addEventListener('selectend', onControllerSelectEnd);
+    createVRPanel();
 
-    function onControllerSelect(event) {
+    // ============ VR CONTROLLERS ============
+    const controllers = [];
+    const controllerRays = [];
+    const controllerDots = [];
+
+    for (let i = 0; i < 2; i++) {
+        const controller = renderer.xr.getController(i);
+        scene.add(controller);
+
+        // Visible controller model (simple box)
+        const grip = renderer.xr.getControllerGrip(i);
+        const gripMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.04, 0.04, 0.12),
+            new THREE.MeshStandardMaterial({ color: 0x333333, metalness: 0.8, roughness: 0.2 })
+        );
+        grip.add(gripMesh);
+        scene.add(grip);
+
+        // Ray - using a thin cylinder for visibility
+        const rayGeo = new THREE.CylinderGeometry(0.003, 0.003, 5, 8);
+        rayGeo.rotateX(Math.PI / 2);
+        rayGeo.translate(0, 0, -2.5);
+        const rayMat = new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.5 });
+        const rayMesh = new THREE.Mesh(rayGeo, rayMat);
+        controller.add(rayMesh);
+        controllerRays.push(rayMesh);
+
+        // Hit dot
+        const dot = new THREE.Mesh(
+            new THREE.SphereGeometry(0.015, 8, 8),
+            new THREE.MeshBasicMaterial({ color: 0xffffff })
+        );
+        dot.visible = false;
+        scene.add(dot);
+        controllerDots.push(dot);
+
+        // Reticle ring at hit point
+        const reticle = new THREE.Mesh(
+            new THREE.RingGeometry(0.02, 0.03, 16),
+            new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.8, side: THREE.DoubleSide })
+        );
+        reticle.visible = false;
+        scene.add(reticle);
+        controller.userData.reticle = reticle;
+
+        controller.addEventListener('selectstart', onVRSelectStart);
+        controller.addEventListener('selectend', onVRSelectEnd);
+        controller.userData.index = i;
+        controllers.push(controller);
+    }
+
+    function onVRSelectStart(event) {
         const controller = event.target;
         
-        if (isInVR && activeToolId === null && !isProcessing) {
-            // Raycast from controller
+        if (!isInVR) return;
+
+        // If panel is visible, check button hits
+        if (vrPanelVisible) {
             const tempMatrix = new THREE.Matrix4();
             tempMatrix.identity().extractRotation(controller.matrixWorld);
-            
-            const vrRaycaster = new THREE.Raycaster();
-            vrRaycaster.ray.origin.setFromMatrixPosition(controller.matrixWorld);
-            vrRaycaster.ray.direction.set(0, 0, -1).applyMatrix4(tempMatrix);
-            
-            const intersects = vrRaycaster.intersectObjects(toolNodes);
-            
-            if (intersects.length > 0) {
-                const node = intersects[0].object;
-                openToolPanel(node.userData.toolId);
+            const rc = new THREE.Raycaster();
+            rc.ray.origin.setFromMatrixPosition(controller.matrixWorld);
+            rc.ray.direction.set(0, 0, -1).applyMatrix4(tempMatrix);
+
+            const btnHits = rc.intersectObjects(vrPanelButtons);
+            if (btnHits.length > 0) {
+                const action = btnHits[0].object.userData.action;
+                if (action === 'close') {
+                    hideVRPanel();
+                } else if (action === 'generate') {
+                    runVRGeneration();
+                }
+                // Haptic
+                if (controller.gamepad && controller.gamepad.hapticActuators && controller.gamepad.hapticActuators[0]) {
+                    controller.gamepad.hapticActuators[0].pulse(0.5, 100);
+                }
+                return;
+            }
+            return;
+        }
+
+        // Otherwise check node hits
+        if (activeToolId === null && !isProcessing) {
+            const tempMatrix = new THREE.Matrix4();
+            tempMatrix.identity().extractRotation(controller.matrixWorld);
+            const rc = new THREE.Raycaster();
+            rc.ray.origin.setFromMatrixPosition(controller.matrixWorld);
+            rc.ray.direction.set(0, 0, -1).applyMatrix4(tempMatrix);
+
+            const hits = rc.intersectObjects(toolNodes);
+            if (hits.length > 0) {
+                const node = hits[0].object;
+                activeToolId = node.userData.toolId;
+                showVRPanel(activeToolId);
+                
+                // Haptic feedback
+                if (controller.gamepad && controller.gamepad.hapticActuators && controller.gamepad.hapticActuators[0]) {
+                    controller.gamepad.hapticActuators[0].pulse(0.8, 100);
+                }
             }
         }
     }
 
-    function onControllerSelectEnd(event) {
-        // Handle select end if needed
+    function onVRSelectEnd(event) {}
+
+    async function runVRGeneration() {
+        if (isProcessing) return;
+        isProcessing = true;
+        
+        const steps = ['Parsing input...', 'Allocating nodes...', 'Synthesizing...', 'Complete!'];
+        for (let i = 0; i < steps.length; i++) {
+            updateVRStatus(steps[i], '#f59e0b');
+            await new Promise(r => setTimeout(r, 600));
+        }
+        
+        const tool = TOOLS.find(t => t.id === activeToolId);
+        updateVRStatus(`✓ ${tool.name} output ready`, '#10b981');
+        isProcessing = false;
     }
 
-    // --- DESKTOP MOUSE INTERACTION ---
-    const mouse = new THREE.Vector2();
+    // ============ DESKTOP INTERACTION ============
+    const mouse = new THREE.Vector2(-10, -10);
     const raycaster = new THREE.Raycaster();
     let hoveredNode = null;
-    const cursor = document.getElementById('custom-cursor');
+    const cursorEl = document.getElementById('custom-cursor');
     const tooltip = document.getElementById('tooltip');
-    const ttName = document.getElementById('tt-name');
-    const ttDesc = document.getElementById('tt-desc');
     let isDragging = false;
     let mouseDownPos = { x: 0, y: 0 };
 
     document.addEventListener('mousemove', (e) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-
+        cursorEl.style.left = e.clientX + 'px';
+        cursorEl.style.top = e.clientY + 'px';
         mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
         mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
     });
@@ -507,101 +645,53 @@
         mouseDownPos = { x: e.clientX, y: e.clientY };
     });
 
-    renderer.domElement.addEventListener('mousemove', (e) => {
-        const dx = e.clientX - mouseDownPos.x;
-        const dy = e.clientY - mouseDownPos.y;
-        if (Math.sqrt(dx*dx + dy*dy) > 5) isDragging = true;
+    renderer.domElement.addEventListener('mousemove', () => {
+        isDragging = true; // simplified - orbit controls handles this
     });
 
     renderer.domElement.addEventListener('click', (e) => {
-        if (isDragging) return;
         if (activeToolId !== null) return;
-        
-        mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-        mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-        
-        raycaster.setFromCamera(mouse, camera);
-        const intersects = raycaster.intersectObjects(toolNodes);
-        
-        if (intersects.length > 0) {
-            const node = intersects[0].object;
-            openToolPanel(node.userData.toolId);
+        const mx = (e.clientX / window.innerWidth) * 2 - 1;
+        const my = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(new THREE.Vector2(mx, my), camera);
+        const hits = raycaster.intersectObjects(toolNodes);
+        if (hits.length > 0) {
+            openDesktopPanel(hits[0].object.userData.toolId);
         }
     });
 
-    renderer.domElement.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-            mouseDownPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-            isDragging = false;
-        }
-    });
-
+    // Touch
     renderer.domElement.addEventListener('touchend', (e) => {
-        if (isDragging) return;
         if (activeToolId !== null) return;
-        
         const touch = e.changedTouches[0];
-        mouse.x = (touch.clientX / window.innerWidth) * 2 - 1;
-        mouse.y = -(touch.clientY / window.innerHeight) * 2 + 1;
-        
-        raycaster.setFromCamera(mouse, camera);
-        const intersects = raycaster.intersectObjects(toolNodes);
-        
-        if (intersects.length > 0) {
-            const node = intersects[0].object;
-            openToolPanel(node.userData.toolId);
+        const mx = (touch.clientX / window.innerWidth) * 2 - 1;
+        const my = -(touch.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(new THREE.Vector2(mx, my), camera);
+        const hits = raycaster.intersectObjects(toolNodes);
+        if (hits.length > 0) {
+            openDesktopPanel(hits[0].object.userData.toolId);
         }
     });
 
-    renderer.domElement.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 1) {
-            const dx = e.touches[0].clientX - mouseDownPos.x;
-            const dy = e.touches[0].clientY - mouseDownPos.y;
-            if (Math.sqrt(dx*dx + dy*dy) > 10) isDragging = true;
-        }
-    });
-
-    // --- UI LOGIC ---
+    // ============ DESKTOP PANEL ============
     const panelOverlay = document.getElementById('panel-overlay');
-    const panel = document.getElementById('tool-panel');
 
-    function openToolPanel(toolId) {
+    function openDesktopPanel(toolId) {
         activeToolId = toolId;
         const tool = TOOLS.find(t => t.id === toolId);
         document.getElementById('panel-title').innerHTML = `<span class="icon-num">${tool.icon}</span> ${tool.name}`;
         document.getElementById('tool-input').value = '';
-        document.getElementById('tool-input').placeholder = getPlaceholder(toolId);
         document.getElementById('result-box').classList.remove('active');
         document.getElementById('loader').classList.remove('active');
         document.getElementById('execute-btn').style.display = 'block';
         document.getElementById('execute-btn').disabled = false;
-
-        const needsStyle = ['story', 'image', 'video', 'thumbnail'].includes(toolId);
-        const needsDuration = ['story', 'video'].includes(toolId);
-        
-        document.getElementById('style-section').style.display = needsStyle ? 'block' : 'none';
-        document.getElementById('duration-section').style.display = needsDuration ? 'block' : 'none';
-
-        if (needsStyle) renderStyleGrid();
-        if (needsDuration) renderDurationGrid();
-
+        document.getElementById('style-section').style.display = ['story','image','video','thumbnail'].includes(toolId) ? 'block' : 'none';
+        document.getElementById('duration-section').style.display = ['story','video'].includes(toolId) ? 'block' : 'none';
+        if (['story','image','video','thumbnail'].includes(toolId)) renderStyleGrid();
+        if (['story','video'].includes(toolId)) renderDurationGrid();
         panelOverlay.classList.add('active');
         tooltip.classList.remove('active');
         controls.enabled = false;
-    }
-
-    function getPlaceholder(toolId) {
-        const placeholders = {
-            chat: 'Ask anything...',
-            story: 'Describe your story premise...',
-            image: 'Describe the image you want...',
-            video: 'Describe the video scene...',
-            voice: 'Enter text to synthesize...',
-            music: 'Describe the mood and genre...',
-            thumbnail: 'Describe your thumbnail concept...',
-            script: 'Describe the automation task...'
-        };
-        return placeholders[toolId] || 'Enter parameters...';
     }
 
     window.closePanel = function() {
@@ -610,18 +700,16 @@
         controls.enabled = true;
     };
 
-    panelOverlay.addEventListener('click', (e) => {
-        if (e.target === panelOverlay) closePanel();
-    });
+    panelOverlay.addEventListener('click', (e) => { if (e.target === panelOverlay) closePanel(); });
 
     function renderStyleGrid() {
         const grid = document.getElementById('style-grid');
         grid.innerHTML = '';
-        STYLES.forEach(style => {
+        STYLES.forEach(s => {
             const btn = document.createElement('button');
-            btn.className = `style-btn ${style === selectedStyle ? 'selected' : ''}`;
-            btn.innerText = style;
-            btn.onclick = () => { selectedStyle = style; renderStyleGrid(); };
+            btn.className = `style-btn ${s === selectedStyle ? 'selected' : ''}`;
+            btn.innerText = s;
+            btn.onclick = () => { selectedStyle = s; renderStyleGrid(); };
             grid.appendChild(btn);
         });
     }
@@ -629,43 +717,35 @@
     function renderDurationGrid() {
         const grid = document.getElementById('duration-grid');
         grid.innerHTML = '';
-        DURATIONS.forEach(dur => {
+        DURATIONS.forEach(d => {
             const btn = document.createElement('button');
-            btn.className = `dur-btn ${dur === selectedDuration ? 'selected' : ''}`;
-            btn.innerHTML = `${dur}s<span>${dur <= 10 ? 'Short' : dur <= 30 ? 'Standard' : 'Extended'}</span>`;
-            btn.onclick = () => { selectedDuration = dur; renderDurationGrid(); };
+            btn.className = `dur-btn ${d === selectedDuration ? 'selected' : ''}`;
+            btn.innerHTML = `${d}s<span>${d<=10?'Short':d<=30?'Standard':'Extended'}</span>`;
+            btn.onclick = () => { selectedDuration = d; renderDurationGrid(); };
             grid.appendChild(btn);
         });
     }
 
     window.executeGeneration = async function() {
         const input = document.getElementById('tool-input').value.trim();
-        if (!input) return;
-        if (isProcessing) return;
-
+        if (!input || isProcessing) return;
         isProcessing = true;
         document.getElementById('execute-btn').disabled = true;
         document.getElementById('loader').classList.add('active');
         document.getElementById('result-box').classList.remove('active');
-
-        const loaderText = document.getElementById('loader-text');
-        const progressFill = document.getElementById('progress-fill');
-        const steps = ['Parsing input vectors...', 'Allocating compute nodes...', 'Synthesizing assets...', 'Rendering final output...'];
-        
+        const lt = document.getElementById('loader-text');
+        const pf = document.getElementById('progress-fill');
+        const steps = ['Parsing input vectors...','Allocating compute...','Synthesizing...','Rendering output...'];
         for (let i = 0; i < steps.length; i++) {
-            loaderText.innerText = steps[i];
-            progressFill.style.width = `${((i + 1) / steps.length) * 100}%`;
-            await new Promise(r => setTimeout(r, 700));
+            lt.innerText = steps[i];
+            pf.style.width = `${((i+1)/steps.length)*100}%`;
+            await new Promise(r => setTimeout(r, 600));
         }
-
         const tool = TOOLS.find(t => t.id === activeToolId);
-        let result = `┌─ MODULE: ${tool.name.toUpperCase()}\n`;
-        result += `├─ INPUT: "${input}"\n`;
-        if (['story', 'image', 'video', 'thumbnail'].includes(activeToolId)) result += `├─ STYLE: ${selectedStyle}\n`;
-        if (['story', 'video'].includes(activeToolId)) result += `├─ DURATION: ${selectedDuration}s\n`;
-        result += `├─ STATUS: COMPLETE\n`;
-        result += `└─ OUTPUT: Ready for export`;
-
+        let result = `┌─ MODULE: ${tool.name.toUpperCase()}\n├─ INPUT: "${input}"\n`;
+        if (['story','image','video','thumbnail'].includes(activeToolId)) result += `├─ STYLE: ${selectedStyle}\n`;
+        if (['story','video'].includes(activeToolId)) result += `├─ DURATION: ${selectedDuration}s\n`;
+        result += `├─ STATUS: COMPLETE\n└─ OUTPUT: Ready`;
         document.getElementById('result-text').innerText = result;
         document.getElementById('loader').classList.remove('active');
         document.getElementById('result-box').classList.add('active');
@@ -680,22 +760,17 @@
         document.getElementById('execute-btn').disabled = false;
     };
 
-    window.copyOutput = function() {
-        navigator.clipboard.writeText(document.getElementById('result-text').innerText);
-    };
+    window.copyOutput = function() { navigator.clipboard.writeText(document.getElementById('result-text').innerText); };
 
     window.downloadOutput = function() {
-        const text = document.getElementById('result-text').innerText;
-        const blob = new Blob([text], { type: 'text/plain' });
-        const url = URL.createObjectURL(blob);
+        const blob = new Blob([document.getElementById('result-text').innerText], { type: 'text/plain' });
         const a = document.createElement('a');
-        a.href = url;
+        a.href = URL.createObjectURL(blob);
         a.download = `AI_Studio_${activeToolId}_${Date.now()}.txt`;
         a.click();
-        URL.revokeObjectURL(url);
     };
 
-    // --- WEBXR INITIALIZATION ---
+    // ============ WEBXR ============
     const vrButton = document.getElementById('vr-button');
     const errorLog = document.getElementById('error-log');
 
@@ -710,143 +785,145 @@
             if (supported) {
                 vrButton.classList.remove('hidden');
                 vrButton.disabled = false;
-                vrButton.innerText = 'ENTER VR';
                 vrButton.onclick = async () => {
                     try {
-                        const sessionInit = {
+                        const session = await navigator.xr.requestSession('immersive-vr', {
                             requiredFeatures: ['local-floor'],
-                            optionalFeatures: ['hand-tracking', 'dom-overlay'],
-                            domOverlay: { root: document.getElementById('panel-overlay') }
-                        };
-                        
-                        const session = await navigator.xr.requestSession('immersive-vr', sessionInit);
-                        
+                            optionalFeatures: ['hand-tracking']
+                        });
                         renderer.xr.setReferenceSpaceType('local-floor');
                         await renderer.xr.setSession(session);
-                        
                         isInVR = true;
                         document.getElementById('hud').style.display = 'none';
-                        cursor.style.display = 'none';
+                        cursorEl.style.display = 'none';
                         
                         session.addEventListener('end', () => {
                             isInVR = false;
                             document.getElementById('hud').style.display = 'flex';
-                            cursor.style.display = 'block';
-                            closePanel();
+                            cursorEl.style.display = 'block';
+                            hideVRPanel();
                         });
                     } catch (e) {
-                        console.error('VR Session failed:', e);
-                        showError(`VR Failed: ${e.message}`);
+                        showError('VR Error: ' + e.message);
                     }
                 };
             }
-        }).catch(err => {
-            console.warn('WebXR check failed:', err);
-        });
+        }).catch(err => showError('WebXR: ' + err.message));
+    } else {
+        showError('WebXR not available. Use HTTPS + Quest browser.');
     }
 
-    // --- ANIMATION LOOP ---
+    // ============ ANIMATION LOOP ============
     const clock = new THREE.Clock();
-    const tempMatrix = new THREE.Matrix4();
     const vrRaycaster = new THREE.Raycaster();
+    const tempMat = new THREE.Matrix4();
 
-    renderer.setAnimationLoop((time, frame) => {
+    renderer.setAnimationLoop(() => {
         const delta = clock.getDelta();
         const elapsed = clock.getElapsedTime();
 
-        // Desktop hover detection
+        // Desktop hover
         if (!isInVR && activeToolId === null) {
             raycaster.setFromCamera(mouse, camera);
-            const intersects = raycaster.intersectObjects(toolNodes);
-            
-            if (intersects.length > 0) {
-                const object = intersects[0].object;
-                if (hoveredNode !== object) {
-                    if (hoveredNode) {
-                        hoveredNode.userData.hovered = false;
-                    }
-                    hoveredNode = object;
+            const hits = raycaster.intersectObjects(toolNodes);
+            if (hits.length > 0) {
+                const obj = hits[0].object;
+                if (hoveredNode !== obj) {
+                    if (hoveredNode) hoveredNode.userData.hovered = false;
+                    hoveredNode = obj;
                     hoveredNode.userData.hovered = true;
-                    cursor.classList.add('hovering');
-                    
-                    const tool = TOOLS.find(t => t.id === object.userData.toolId);
-                    ttName.innerText = tool.name;
-                    ttDesc.innerText = tool.desc;
+                    cursorEl.classList.add('hovering');
+                    const tool = TOOLS.find(t => t.id === obj.userData.toolId);
+                    document.getElementById('tt-name').innerText = tool.name;
+                    document.getElementById('tt-desc').innerText = tool.desc;
                     tooltip.classList.add('active');
                 }
-                tooltip.style.left = (mouse.x * 0.5 + 0.5) * window.innerWidth + 20 + 'px';
-                tooltip.style.top = (-mouse.y * 0.5 + 0.5) * window.innerHeight - 20 + 'px';
+                tooltip.style.left = ((mouse.x*0.5+0.5)*window.innerWidth+20) + 'px';
+                tooltip.style.top = ((-mouse.y*0.5+0.5)*window.innerHeight-20) + 'px';
             } else {
                 if (hoveredNode) {
                     hoveredNode.userData.hovered = false;
                     hoveredNode = null;
-                    cursor.classList.remove('hovering');
+                    cursorEl.classList.remove('hovering');
                     tooltip.classList.remove('active');
                 }
             }
         }
 
-        // VR hover detection
-        if (isInVR && activeToolId === null && !isProcessing) {
-            // Check both controllers
-            [controller1, controller2].forEach((controller, idx) => {
-                tempMatrix.identity().extractRotation(controller.matrixWorld);
+        // VR hover + raycasting
+        if (isInVR) {
+            controllers.forEach((controller, idx) => {
+                tempMat.identity().extractRotation(controller.matrixWorld);
                 vrRaycaster.ray.origin.setFromMatrixPosition(controller.matrixWorld);
-                vrRaycaster.ray.direction.set(0, 0, -1).applyMatrix4(tempMatrix);
+                vrRaycaster.ray.direction.set(0, 0, -1).applyMatrix4(tempMat);
 
-                const intersects = vrRaycaster.intersectObjects(toolNodes);
-                
-                if (intersects.length > 0) {
-                    const object = intersects[0].object;
-                    if (!object.userData.hovered) {
-                        // Clear previous hover
-                        toolNodes.forEach(n => n.userData.hovered = false);
-                        object.userData.hovered = true;
-                        
-                        // Update ray endpoint
-                        const dot = idx === 0 ? dot1 : dot2;
-                        dot.position.set(0, 0, -intersects[0].distance);
+                // Check nodes
+                const nodeHits = vrRaycaster.intersectObjects(toolNodes);
+                const dot = controllerDots[idx];
+                const reticle = controller.userData.reticle;
+
+                if (nodeHits.length > 0 && !vrPanelVisible) {
+                    const obj = nodeHits[0].object;
+                    obj.userData.hovered = true;
+                    dot.position.copy(nodeHits[0].point);
+                    dot.visible = true;
+                    reticle.position.copy(nodeHits[0].point);
+                    reticle.lookAt(vrRaycaster.ray.origin);
+                    reticle.visible = true;
+                    
+                    // Change ray color on hit
+                    controllerRays[idx].material.color.setHex(0xffffff);
+                    controllerRays[idx].material.opacity = 0.8;
+                } else if (vrPanelVisible) {
+                    // Check panel buttons
+                    const btnHits = vrRaycaster.intersectObjects(vrPanelButtons);
+                    if (btnHits.length > 0) {
+                        dot.position.copy(btnHits[0].point);
                         dot.visible = true;
+                        reticle.position.copy(btnHits[0].point);
+                        reticle.lookAt(vrRaycaster.ray.origin);
+                        reticle.visible = true;
+                        controllerRays[idx].material.color.setHex(0xffffff);
+                        controllerRays[idx].material.opacity = 0.8;
+                        btnHits[0].object.material.color.setHex(0xc4b5fd);
+                    } else {
+                        dot.visible = false;
+                        reticle.visible = false;
+                        controllerRays[idx].material.color.setHex(0x8b5cf6);
+                        controllerRays[idx].material.opacity = 0.5;
+                        vrPanelButtons.forEach(b => b.material.color.setHex(b.userData.action === 'generate' ? 0x8b5cf6 : 0x333333));
                     }
                 } else {
-                    const dot = idx === 0 ? dot1 : dot2;
                     dot.visible = false;
+                    reticle.visible = false;
+                    controllerRays[idx].material.color.setHex(0x8b5cf6);
+                    controllerRays[idx].material.opacity = 0.5;
                 }
             });
         }
 
         // Animate nodes
         toolNodes.forEach(node => {
-            node.position.y = node.userData.baseY + Math.sin(elapsed * 1.5 + node.userData.floatOffset) * 0.06;
-            
-            const targetScale = node.userData.hovered ? 1.15 : 1;
-            const currentScale = node.scale.x;
-            const newScale = currentScale + (targetScale - currentScale) * 0.1;
-            node.scale.setScalar(newScale);
-            
-            const targetIntensity = node.userData.hovered ? 0.6 : 0.15;
-            node.material.emissiveIntensity += (targetIntensity - node.material.emissiveIntensity) * 0.1;
-            
+            node.position.y = node.userData.baseY + Math.sin(elapsed * 1.5 + node.userData.floatOffset) * 0.05;
+            const targetScale = node.userData.hovered ? 1.2 : 1;
+            node.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
+            const targetEmissive = node.userData.hovered ? 0.7 : 0.2;
+            node.material.emissiveIntensity += (targetEmissive - node.material.emissiveIntensity) * 0.1;
             const edges = node.children[0];
             if (edges && edges.material) {
-                const targetOpacity = node.userData.hovered ? 1 : 0.5;
-                edges.material.opacity += (targetOpacity - edges.material.opacity) * 0.1;
+                edges.material.opacity += ((node.userData.hovered ? 1 : 0.5) - edges.material.opacity) * 0.1;
             }
+            // Reset hover each frame (will be set again if still hovered)
+            if (!isInVR) node.userData.hovered = false;
         });
 
-        holoRing1.rotation.z += delta * 0.3;
-        holoRing2.rotation.z -= delta * 0.15;
+        // Re-apply desktop hover
+        if (!isInVR && hoveredNode) hoveredNode.userData.hovered = true;
 
-        const positions = particles.geometry.attributes.position.array;
-        for (let i = 0; i < particleCount; i++) {
-            positions[i * 3 + 1] += Math.sin(elapsed + i) * 0.001;
-        }
-        particles.geometry.attributes.position.needsUpdate = true;
+        ring1.rotation.z += delta * 0.3;
+        ring2.rotation.z -= delta * 0.15;
 
-        if (!isInVR) {
-            controls.update();
-        }
-
+        if (!isInVR) controls.update();
         renderer.render(scene, camera);
     });
 
@@ -856,11 +933,7 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && activeToolId !== null) {
-            closePanel();
-        }
-    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePanel(); hideVRPanel(); } });
 </script>
 </body>
 </html>
